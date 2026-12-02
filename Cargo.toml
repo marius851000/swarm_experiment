@@ -1,0 +1,28 @@
+[package]
+name = "swarm"
+version = "0.1.0"
+edition = "2021"
+description = "A single executable running a swarm of parallel LLM agents on any OpenAI-compatible endpoint"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+async-openai = { version = "0.43", features = ["chat-completion", "byot"] }
+clap = { version = "4", features = ["derive"] }
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+libc = "0.2"
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "sync", "signal", "time", "fs", "io-util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+axum = "0.8"
+tower = { version = "0.5", features = ["util"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "sync", "signal", "time", "fs", "test-util"] }
+
+[profile.release]
+lto = true
+strip = true
